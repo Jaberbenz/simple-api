@@ -19,16 +19,18 @@ pipeline {
     stage('CI - Install & Test') {
       steps {
         sh '''
-          set -e
-          echo "Installing dependencies..."
-          npm install
-          
-          echo "Running tests..."
-          npm test
-          
-          echo "Checking required files..."
-          test -f server.js
-          test -f package.json
+          bash -l -c "
+            set -e
+            echo "Installing dependencies..."
+            npm install
+            
+            echo "Running tests..."
+            npm test
+            
+            echo "Checking required files..."
+            test -f server.js
+            test -f package.json
+          "
         '''
       }
     }
